@@ -4031,6 +4031,9 @@ button:focus-visible {
   .barber-hero {
     padding-inline: 20px;
   }
+  .barber-hero > .mx-auto {
+    padding-top: 24px;
+  }
   .barber-hero > .mx-auto > div:last-child {
     width: 100%;
     margin-top: 36px;
