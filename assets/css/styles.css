@@ -4074,9 +4074,13 @@ button:focus-visible {
   }
   .barber-special {
     padding-inline: 20px;
+    padding-bottom: 4px;
   }
   .barber-special-inner {
     gap: 16px;
+  }
+  .barber-special .barber-special-inner {
+    padding-bottom: 12px;
   }
   .barber-special-price {
     font-size: 58px;
