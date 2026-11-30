@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link href="assets/css/styles.css" rel="stylesheet" />
+    <title>BARBER AD Barbería en Puerto de Sagunto</title>
+    <style>
+      main a.barber-booking,
+      main a.barber-service-booking {
+        position: relative;
+        margin-bottom: 30px;
+      }
+      .cta-location {
+        position: absolute;
+        top: calc(100% + 8px);
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: max-content;
+        color: #d4af60;
+        font: 600 11px/1.4 sans-serif;
+        letter-spacing: 0.02em;
+        text-shadow: none;
+        pointer-events: none;
+      }
+      .barber-special .cta-location {
+        color: #ffffff;
+      }
+      .cta-location svg {
+        width: 14px;
+        height: 14px;
+        flex-shrink: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 01. Cabecera y menú -->
+    <header
+      class="fixed inset-x-0 top-0 z-50 bg-white/75 backdrop-blur-lg shadow-sm"
+    >
+      <nav
+        aria-label="Global"
+        class="flex items-center justify-between py-2 px-4 lg:p-4 lg:px-8"
+      >
+        <div class="flex lg:flex-1">
+          <a class="-m-1.5 p-1.5 flex items-center gap-x-2" href="#">
+            <span class="barber-brand"> BARBER AD </span>
+          </a>
+        </div>
+        <div
+          class="mobile-header-contact flex flex-1 items-center justify-center gap-x-4 lg:hidden order-2"
+        >
+          <span
+            class="mobile-header-address text-sm font-semibold text-colornavheading"
+          >
+            <span>
+              Av. Hispanidad 32
+              <br />
+              Puerto de Sagunto
+              <br />
+              <span class="location-phone"> 644974177 </span>
+            </span>
+          </span>
+          <a
+            class="inline-flex items-center gap-2 rounded-md bg-colorblue px-5 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-colorbluehover barber-booking"
+            href="https://app.simplymeet.me/barberad"
+          >
+            Reserva corte €10
+          </a>
+        </div>
+        <div class="flex lg:hidden order-3">
+          <button
+            class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-colornavheading"
+            command="show-modal"
+            commandfor="mobile-menu"
+            type="button"
+          >
+            <span class="sr-only"> Open main menu </span>
+            <svg
+              aria-hidden="true"
+              class="size-6"
+              data-slot="icon"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              viewbox="0 0 24 24"
+            >
+              <path
+                d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div
+          class="desktop-header-contact hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:gap-x-6"
+        >
+          <span class="text-xl text-colornavheading font-semibold">
+            Av. Hispanidad 32, Puerto de Sagunto
+            <br />
+            <span class="location-phone"> 644974177 </span>
+          </span>
+          <a
+            class="barber-booking inline-flex items-center gap-2 rounded-md bg-colorblue px-3.5 py-2 text-lg font-semibold text-white shadow-xs hover:bg-colorbluehover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
+            href="https://app.simplymeet.me/barberad"
+          >
+            Reserva tu primer corte por €10
+          </a>
+        </div>
+      </nav>
+      <dialog class="backdrop:bg-transparent lg:hidden" id="mobile-menu">
+        <div class="fixed inset-0 focus:outline-none" tabindex="0">
+          <div
+            class="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white p-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
+          >
+            <div class="flex items-center justify-between">
+              <a class="-m-1.5 p-1.5" href="#">
+                <span class="barber-brand"> BARBER AD </span>
+              </a>
+              <button
+                class="-m-2.5 rounded-md p-2.5 text-gray-700"
+                command="close"
+                commandfor="mobile-menu"
+                type="button"
+              >
+                <span class="sr-only"> Close menu </span>
+                <svg
+                  aria-hidden="true"
+                  class="size-6"
+                  data-slot="icon"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  viewbox="0 0 24 24"
+                >
+                  <path
+                    d="M6 18 18 6M6 6l12 12"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  ></path>
+                </svg>
+              </button>
+            </div>
+            <div class="mt-6 flow-root">
+              <div class="-my-6 divide-y divide-gray-500/10">
+                <div class="py-6">
+                  <a
+                    class="barber-booking -mx-3 inline-flex w-full justify-center items-center gap-2 text-center bg-colorblue rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white hover:bg-colorbluehover"
+                    href="https://app.simplymeet.me/barberad"
+                  >
+                    Reserva tu primer corte por €10
+                  </a>
+                  <span
+                    class="block text-center text-base font-semibold text-colornavheading mt-2"
+                  >
+                    Av. Hispanidad 32, Puerto de Sagunto
+                    <br />
+                    <span class="location-phone"> 644974177 </span>
+                  </span>
+                </div>
+                <div class="py-6 space-y-3">
+                  <a
+                    class="-mx-3 flex items-center justify-center gap-x-2 rounded-lg px-3 py-2.5 text-base/7 font-semibold text-white bg-[#25D366] hover:bg-[#1aab52] transition-colors duration-200"
+                    href="https://wa.me/34644974177"
+                  >
+                    <svg
+                      aria-hidden="true"
+                      class="size-5 shrink-0"
+                      fill="currentColor"
+                      viewbox="0 0 24 24"
+                    >
+                      <path
+                        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+                      ></path>
+                    </svg>
+                    WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    </header>
+    <main class="bg-white" id="contenido">
+      <!-- 02. Presentación y fotos -->
+      <section
+        aria-labelledby="barber-title"
+        class="relative isolate px-6 pt-14 lg:px-8 barber-hero"
+        id="inicio"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl sm:-top-80"
+        >
+          <div
+            class="relative left-[calc(50%-11rem)] aspect-1155/678 w-144.5 -translate-x-1/2 rotate-30 bg-linear-to-tr from-frombackground to-tobackground opacity-30 sm:left-[calc(50%-30rem)] sm:w-288.75"
+            style="
+              clip-path: polygon(
+                74.1% 44.1%,
+                100% 61.6%,
+                97.5% 26.9%,
+                85.5% 0.1%,
+                80.7% 2%,
+                72.5% 32.5%,
+                60.2% 62.4%,
+                52.4% 68.1%,
+                47.5% 58.3%,
+                45.2% 34.5%,
+                27.5% 76.7%,
+                0.1% 64.9%,
+                17.9% 100%,
+                27.6% 76.8%,
+                76.1% 97.7%,
+                74.1% 44.1%
+              );
+            "
+          ></div>
+        </div>
+        <div
+          class="mx-auto max-w-7xl py-20 sm:py-28 lg:flex lg:items-center lg:gap-x-14 lg:py-32"
+        >
+          <div
+            class="max-w-2xl text-center lg:text-left lg:mx-0 lg:flex-shrink-0 lg:pt-8 lg:max-w-2xl"
+          >
+            <h1
+              class="mt-6 text-5xl sm:text-8xl font-bold tracking-tight text-balance text-colornavheading"
+              id="barber-title"
+            >
+              BARBER AD
+            </h1>
+            <div
+              aria-label="Primer corte para nuevos clientes"
+              class="first-cut-offer mt-[29px] mb-5 grid w-full max-w-[430px] grid-cols-[minmax(0,1fr)_auto] items-center gap-x-[18px] border border-[#D4AF60]/40 bg-[linear-gradient(105deg,#D4AF6024,#000000cc)] px-5 py-4 text-left"
+            >
+              <span
+                class="col-start-1 text-[10px] font-extrabold uppercase tracking-[0.13em] text-[#D4AF60]"
+              >
+                Tu primer corte
+              </span>
+              <strong
+                class="col-start-2 row-start-1 row-span-2 text-right text-[52px] font-bold leading-[0.8] text-[#D4AF60] sm:text-[58px]"
+              >
+                €10
+              </strong>
+              <small class="col-start-1 mt-1 text-xl text-colornavheading">
+                Nuevos clientes
+              </small>
+            </div>
+            <p
+              class="mt-6 text-lg font-medium text-pretty text-colorgraytext sm:text-2xl/8"
+            >
+              Cortes de pelo, degradados, tapers y diseño de barba.
+              Tu estilo, en buenas manos.
+            </p>
+            <div
+              class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-x-6"
+            >
+              <div
+                class="hero-contact flex items-center gap-x-4"
+                id="reserva-primer-corte"
+                style="scroll-margin-top: 100px"
+              >
+                <a
+                  class="barber-booking inline-flex items-center gap-2 rounded-md bg-colorblue px-5 py-3 text-lg font-semibold text-white shadow-sm hover:bg-colorbluehover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-colorblue transition-colors duration-200"
+                  href="https://app.simplymeet.me/barberad"
+                >
+                  Reserva tu primer corte por €10
+                  <span class="cta-location"
+                    ><svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                    >
+                      <path
+                        d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"
+                      ></path>
+                      <circle cx="12" cy="10" r="2.5"></circle></svg
+                    >AV. HISPANIDAD 32, PUERTO DE SAGUNTO</span
+                  ></a
+                >
+              </div>
+            </div>
+          </div>
+          <div
+            class="mx-auto mt-16 flex justify-center sm:mt-24 lg:ml-10 lg:mt-0 lg:-mr-8 lg:flex-1 lg:max-w-none lg:justify-end"
+          >
+            <div class="flex gap-4 sm:gap-6 items-start">
+              <div class="flex flex-col gap-4 sm:gap-6">
+                <div
+                  class="w-44 h-64 sm:w-52 sm:h-72 overflow-hidden rounded-2xl shadow-md ring-1 ring-gray-200"
+                >
+                  <img
+                    alt="Sillón de barbería y espejo iluminado en BARBER AD"
+                    class="h-full w-full object-cover"
+                    src="assets/images/IMG_3450.webp"
+                  />
+                </div>
+                <div
+                  class="w-44 h-48 sm:w-52 sm:h-56 overflow-hidden rounded-2xl shadow-md ring-1 ring-gray-200"
+                >
+                  <img
+                    alt="Afeitado con navaja en BARBER AD"
+                    class="h-full w-full object-cover"
+                    src="assets/images/IMG_3521.webp"
+                  />
+                </div>
+              </div>
+              <div class="flex flex-col gap-4 sm:gap-6 mt-10 sm:mt-14">
+                <div
+                  class="w-44 h-48 sm:w-52 sm:h-56 overflow-hidden rounded-2xl shadow-md ring-1 ring-gray-200"
+                >
+                  <img
+                    alt="Corte de pelo con tijeras y peine en BARBER AD"
+                    class="h-full w-full object-cover"
+                    src="assets/images/corte-tijeras-hero.webp"
+                  />
+                </div>
+                <div
+                  class="w-44 h-64 sm:w-52 sm:h-72 overflow-hidden rounded-2xl shadow-md ring-1 ring-gray-200"
+                >
+                  <img
+                    alt="Diseño de barba con navaja en BARBER AD"
+                    class="h-full w-full object-cover"
+                    src="assets/images/IMG_3488.webp"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"
+        >
+          <div
+            class="relative left-[calc(50%+3rem)] aspect-1155/678 w-144.5 -translate-x-1/2 bg-linear-to-tr from-frombackground to-tobackground opacity-30 sm:left-[calc(50%+36rem)] sm:w-288.75"
+            style="
+              clip-path: polygon(
+                74.1% 44.1%,
+                100% 61.6%,
+                97.5% 26.9%,
+                85.5% 0.1%,
+                80.7% 2%,
+                72.5% 32.5%,
+                60.2% 62.4%,
+                52.4% 68.1%,
+                47.5% 58.3%,
+                45.2% 34.5%,
+                27.5% 76.7%,
+                0.1% 64.9%,
+                17.9% 100%,
+                27.6% 76.8%,
+                76.1% 97.7%,
+                74.1% 44.1%
+              );
+            "
+          ></div>
+        </div>
+      </section>
+      <!-- 03. Accesos flotantes: ubicación, Instagram y WhatsApp -->
+      <div
+        aria-label="Redes sociales y ubicación"
+        class="barber-social-links"
+        role="group"
+      >
+        <a
+          aria-label="Cómo llegar a Av. Hispanidad 32, Puerto de Sagunto"
+          class="fixed right-6 z-50 flex items-center justify-center w-16 h-16 rounded-full shadow-lg"
+          href="https://www.google.com/maps/place/BARBER+AD/@39.6667382,-0.2328663,17z/data=!3m1!4b1!4m6!3m5!1s0xd60159924dab141:0x23ed45f52514be6d!8m2!3d39.6667382!4d-0.2328663!16s%2Fg%2F11nvvs8vfc?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+          rel="noopener noreferrer"
+          style="
+            bottom: 200px;
+            background: #ffffff;
+            border: 1px solid #ffffff40;
+          "
+          target="_blank"
+          title="Cómo llegar · Google Maps"
+        >
+          <svg
+            aria-hidden="true"
+            class="w-10 h-10"
+            viewbox="0 0 40 40"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M20 3a12 12 0 0 0-12 12c0 9 12 22 12 22s12-13 12-22A12 12 0 0 0 20 3Z"
+              fill="#4285f4"
+            ></path>
+            <path d="M20 3a12 12 0 0 0-10.4 6L20 19V3Z" fill="#ea4335"></path>
+            <path
+              d="M9.6 9A12 12 0 0 0 8 15c0 4 2.4 8.8 5.1 12.9L20 19 9.6 9Z"
+              fill="#fbbc04"
+            ></path>
+            <path
+              d="M20 19l-6.9 8.9C16.5 33 20 37 20 37s12-13 12-22c0-2.2-.6-4.3-1.6-6L20 19Z"
+              fill="#34a853"
+            ></path>
+            <circle cx="20" cy="15" fill="#ffffff" r="5"></circle>
+          </svg>
+        </a>
+        <!-- Sustituye yourprofile por el usuario de Instagram de la barbería. -->
+        <a
+          aria-label="Instagram de BARBER AD"
+          class="fixed bottom-28 right-6 z-50 flex items-center justify-center w-16 h-16 bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] rounded-full shadow-lg hover:scale-110 hover:shadow-2xl hover:bg-none hover:bg-[#E1306C] transition-all duration-300 opacity-90"
+          href="https://www.instagram.com/barber_ad_sagunto/"
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <svg
+            aria-hidden="true"
+            class="w-10 h-10"
+            fill="white"
+            viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+            ></path>
+          </svg>
+        </a>
+        <a
+          aria-label="Chat on WhatsApp"
+          class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-16 h-16 bg-[#25D366] rounded-full shadow-lg hover:bg-[#16A34A] transition-colors"
+          href="https://wa.me/34644974177"
+          target="_blank"
+        >
+          <svg
+            class="w-10 h-10"
+            fill="white"
+            viewbox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.438 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"
+            ></path>
+          </svg>
+        </a>
+      </div>
+      <!-- 04. Reseñas -->
+      <section aria-labelledby="barber-reviews-title" class="barber-reviews">
+        <div class="barber-reviews-inner">
+          <p class="barber-reviews-kicker">Reseñas verificadas de Google</p>
+          <h2 id="barber-reviews-title">OPINIONES SOBRE BARBER AD</h2>
+          <a
+            aria-label="Leer las reseñas de BARBER AD en Google (se abre en una nueva pestaña)"
+            class="barber-review-summary"
+            href="https://maps.app.goo.gl/wxX1vwegKCMETAnG8?g_st=iw"
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <span aria-hidden="true"> ★★★★★ </span>
+            <strong> 5,0 EN GOOGLE </strong>
+            <small> 5 RESEÑAS </small>
+          </a>
+          <div class="barber-review-grid">
+            <figure class="barber-review-card">
+              <div
+                aria-label="5 de 5 estrellas"
+                class="barber-review-stars"
+                role="img"
+              >
+                ★★★★★
+              </div>
+              <blockquote>
+                «Nueva barberia, con mucha experiencia, se nota el trabajo y el
+                trato que ofrece a cada cliente! Sin duda volveria, ya que es
+                flexible con los horarios …»
+              </blockquote>
+              <figcaption>
+                Omar Babahsine
+                <span> Reseña de Google </span>
+              </figcaption>
+            </figure>
+            <figure class="barber-review-card">
+              <div
+                aria-label="5 de 5 estrellas"
+                class="barber-review-stars"
+                role="img"
+              >
+                ★★★★★
+              </div>
+              <blockquote>«Un buen servicio, excelente barbería»</blockquote>
+              <figcaption>
+                Luis Eduardo Bedoya
+                <span> Reseña de Google </span>
+              </figcaption>
+            </figure>
+            <figure class="barber-review-card">
+              <div
+                aria-label="5 de 5 estrellas"
+                class="barber-review-stars"
+                role="img"
+              >
+                ★★★★★
+              </div>
+              <blockquote>
+                «Corte perfecto y muy bien atendido, muy recomendado.»
+              </blockquote>
+              <figcaption>
+                Nicolas Buitrago
+                <span> Reseña de Google </span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+      <!-- 05. Oferta de primera visita -->
+      <section
+        aria-labelledby="barber-special-title"
+        class="barber-special"
+        id="special"
+      >
+        <div class="barber-special-inner">
+          <div aria-label="10 euros" class="barber-special-price">
+            <span class="barber-special-currency">€</span>10
+          </div>
+          <div class="barber-special-copy">
+            <p>Oferta para nuevos clientes</p>
+            <h2 id="barber-special-title">Tu primer corte por €10.</h2>
+            <small>
+              ¿Es tu primera visita a BARBER AD? Reserva tu corte.
+            </small>
+          </div>
+          <a
+            class="barber-booking barber-special-booking inline-flex items-center gap-2 px-5 py-3 font-semibold"
+            href="https://app.simplymeet.me/barberad"
+          >
+            Reserva tu primer corte por €10
+            <span class="cta-location"
+              ><svg
+                aria-hidden="true"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+              >
+                <path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"></path>
+                <circle cx="12" cy="10" r="2.5"></circle></svg
+              >AV. HISPANIDAD 32, PUERTO DE SAGUNTO</span
+            ></a
+          >
+        </div>
+      </section>
+      <!-- 06. Servicios y precios -->
+      <section
+        aria-labelledby="barber-services-title"
+        class="barber-services"
+        id="services"
+      >
+        <div class="barber-services-inner">
+          <div class="barber-services-heading">
+            <div>
+              <p class="barber-services-kicker">Servicios de BARBER AD</p>
+              <h2 id="barber-services-title">
+                CORTES DE PELO
+                <br />
+                <span> Y DISEÑO DE BARBA </span>
+              </h2>
+            </div>
+            <p>
+              Elige tu servicio y habla con tu barbero sobre el estilo que
+              buscas antes de empezar.
+            </p>
+          </div>
+          <div class="barber-services-grid">
+            <article
+              aria-labelledby="service-haircut-title"
+              class="barber-service-card"
+            >
+              <h3 id="service-haircut-title">CORTE DE PELO</h3>
+              <p class="barber-service-price">€12</p>
+              <p class="barber-service-description">
+                Un corte adaptado al largo y al estilo que prefieras.
+              </p>
+              <a
+                aria-label="Reservar corte de pelo por 12 euros"
+                class="barber-service-booking"
+                href="https://app.simplymeet.me/barberad"
+              >
+                Reservar este servicio
+                <span class="cta-location"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"
+                    ></path>
+                    <circle cx="12" cy="10" r="2.5"></circle></svg
+                  >AV. HISPANIDAD 32, PUERTO DE SAGUNTO</span
+                ></a
+              >
+            </article>
+            <article
+              aria-labelledby="service-beard-title"
+              class="barber-service-card"
+            >
+              <h3 id="service-beard-title">CORTE PELO Y DISEÑO DE BARBA</h3>
+              <p class="barber-service-price">€17</p>
+              <p class="barber-service-description">
+                Corte de pelo y diseño de barba en la misma visita.
+              </p>
+              <a
+                aria-label="Reservar corte y diseño de barba por 17 euros"
+                class="barber-service-booking"
+                href="https://app.simplymeet.me/barberad"
+              >
+                Reservar este servicio
+                <span class="cta-location"
+                  ><svg
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                  >
+                    <path
+                      d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"
+                    ></path>
+                    <circle cx="12" cy="10" r="2.5"></circle></svg
+                  >AV. HISPANIDAD 32, PUERTO DE SAGUNTO</span
+                ></a
+              >
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 07. Preguntas frecuentes -->
+      <section aria-labelledby="barber-faq-title" class="barber-faq">
+        <div class="barber-faq-inner">
+          <div class="barber-faq-heading">
+            <p>Antes de reservar</p>
+            <h2 id="barber-faq-title">
+              ¿TIENES DUDAS?
+              <br />
+              <span> TE AYUDAMOS </span>
+            </h2>
+          </div>
+          <div class="barber-faq-list">
+            <details>
+              <summary>¿Cuánto cuesta el primer corte?</summary>
+              <p>
+                El primer corte para nuevos clientes cuesta €10. El precio
+                habitual del corte de pelo es €12, y el corte con diseño de
+                barba cuesta €17.
+              </p>
+            </details>
+            <details>
+              <summary>¿Qué hago si no sé qué servicio elegir?</summary>
+              <p>
+                Cuéntale a tu barbero qué resultado buscas. Puedes llevar una
+                foto de referencia y hablar sobre el largo, el estilo y el
+                cuidado de tu cabello antes del corte.
+              </p>
+            </details>
+            <details>
+              <summary>¿Cómo puedo reservar una cita?</summary>
+              <p>
+                Puedes reservar tu servicio desde
+                <a href="#"> esta página web </a>
+                , llamarnos al
+                <a href="tel:644974177"> 644974177 </a>
+                o escribirnos por WhatsApp o Instagram para consultar
+                disponibilidad y acordar el día y la hora de tu cita.
+              </p>
+            </details>
+            <details>
+              <summary>¿Dónde está BARBER AD?</summary>
+              <p>
+                Estamos en Av. Hispanidad 32, Puerto de Sagunto. Puedes
+                <a
+                  href="https://www.google.com/maps/place/BARBER+AD/@39.6667382,-0.2328663,17z/data=!3m1!4b1!4m6!3m5!1s0xd60159924dab141:0x23ed45f52514be6d!8m2!3d39.6667382!4d-0.2328663!16s%2Fg%2F11nvvs8vfc?entry=ttu&amp;g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  consultar cómo llegar en Google Maps
+                  <span class="sr-only"> (se abre en una nueva pestaña) </span>
+                </a>
+                .
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <!-- 08. Ubicación y horario -->
+      <section
+        aria-labelledby="location-title"
+        class="barber-final-cta relative isolate overflow-hidden bg-white"
+        id="ubicacion"
+      >
+        <div
+          aria-hidden="true"
+          class="absolute inset-y-0 right-0 -z-10 hidden w-full overflow-hidden lg:block lg:w-1/2"
+        >
+          <img
+            alt="Interior de BARBER AD con sillones negros y espejos iluminados"
+            class="location-desktop-photo absolute inset-0 size-full object-cover brightness-75 lg:brightness-100"
+            src="assets/images/IMG_3459.webp"
+          />
+          <div
+            class="absolute inset-0 bg-gradient-to-b from-white/60 to-white/10 lg:bg-gradient-to-r lg:from-white lg:via-white/40 lg:to-transparent"
+          ></div>
+        </div>
+        <div
+          class="relative mx-auto max-w-7xl px-6 py-8 sm:py-12 lg:px-8 lg:py-16"
+        >
+          <div
+            class="mx-auto max-w-2xl text-center lg:text-left lg:ml-auto lg:mr-auto lg:max-w-lg xl:ml-[calc(50%-40rem)]"
+          >
+            <p class="barber-services-kicker" style="margin-bottom: 12px">
+              Ubicación y horario
+            </p>
+            <h2
+              class="text-4xl font-semibold tracking-tight text-balance text-colornavheading sm:text-7xl"
+              id="location-title"
+            >
+              ENCUENTRA LA BARBERÍA
+            </h2>
+            <address
+              class="mt-6 text-lg/8 text-colorgraytext sm:text-2xl/8"
+              style="font-style: normal"
+            >
+              <span style="display: flex; align-items: flex-start; gap: 8px">
+                <span>
+                  Av. Hispanidad 32
+                  <br />
+                  Puerto de Sagunto
+                </span>
+              </span>
+            </address>
+            <div
+              aria-label="Horario de apertura"
+              class="mt-6"
+              style="font-size: 16px; line-height: 1.7"
+            >
+              <p>
+                <strong> Lunes a sábado: </strong>
+                <br />
+                10:00–14:00 y 16:00–20:30
+              </p>
+              <p style="margin-top: 12px">
+                <strong> Domingo: </strong>
+                <br />
+                10:00–14:00
+              </p>
+            </div>
+          </div>
+          <div class="mt-10 lg:hidden">
+            <img
+              alt="Interior de BARBER AD con sillones negros y espejos iluminados"
+              class="w-full rounded-2xl object-cover"
+              src="assets/images/IMG_3459.webp"
+            />
+          </div>
+        </div>
+      </section>
+    </main>
+    <!-- 09. Pie de página -->
+    <footer aria-label="Pie de página" class="barber-footer">
+      <div class="barber-footer-inner">
+        <span> 2026 BARBER AD </span>
+        <span class="barber-footer-location">
+          Av. Hispanidad 32, Puerto de Sagunto
+        </span>
+        <a aria-label="Llamar a BARBER AD al 644974177" href="tel:644974177">
+          644974177
+        </a>
+      </div>
+    </footer>
+    <!-- 10. Acciones rápidas en móvil -->
+    <nav aria-label="Acciones rápidas de reserva" class="mobile-quick-actions">
+      <a href="tel:644974177"> Llamar ahora </a>
+      <a href="https://app.simplymeet.me/barberad"> Reserva corte €10 </a>
+    </nav>
+  </body>
+</html>
